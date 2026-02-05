@@ -10,7 +10,7 @@ console = Console()
 def read_input():
     return input(" > ").strip().lower()
 
-def genere_solution(longueur: int, couleurs: list[Color]) -> list[Color]:
+def generate_solution(longueur: int, couleurs: list[Color]) -> list[Color]:
     return [random.choice(couleurs) for _ in range(longueur)]
 
 def parse_proposition(saisie: str, longueur: int):
@@ -27,7 +27,7 @@ def parse_proposition(saisie: str, longueur: int):
     except KeyError:
         return False,None
 
-def jeu(facile, activated_help):
+def game(facile, activated_help):
     if facile :
         longueur = 4
         game = Game(colors=list(Color)[:6], facile=facile, activated_help=activated_help)
@@ -37,7 +37,7 @@ def jeu(facile, activated_help):
     couleurs = list(Color)
     if facile:
         couleurs = couleurs[:6]
-    solution = genere_solution(longueur, couleurs)
+    solution = generate_solution(longueur, couleurs)
     helper = None
     while True:
         console.clear()
@@ -48,8 +48,8 @@ def jeu(facile, activated_help):
         h, proposition = parse_proposition(saisie, longueur)
         if proposition is None or any(c not in couleurs for c in proposition):
             game.set_error(
-                f"'{saisie}' n'est pas valide "
-                f"({longueur} lettres parmi les couleurs autorisées)"
+                f"'{saisie}' is not valid "
+                f"({longueur} letters among the allowed colors)"
             )
             continue
         game.clear_error()
@@ -66,7 +66,7 @@ def jeu(facile, activated_help):
         if resultat.count(Color.BLACK) == longueur:
             console.clear()
             console.print(render_winwin(game))
-            console.print("\n[bold green]  GG t'es trop fort bebou[/bold green]\n")
+            console.print("\n[bold green]  GG you won ![/bold green]\n")
             break
 
 if __name__ == "__main__":
@@ -76,10 +76,10 @@ if __name__ == "__main__":
     helpers = False
     easy = True
     while len(saisie) == 0 or saisie[0] not in "12":
-        console.print("[bold red]Choix invalide, réessayez.[/bold red]")
+        console.print("[bold red]Invalid choice, please try again.[/bold red]")
         saisie = read_input()
     if saisie[0] == "2":
         easy = False
     if len(saisie) > 1 and "h" in saisie:
         helpers = True
-    jeu(easy, helpers)
+    game(easy, helpers)

@@ -41,14 +41,14 @@ def render_game(game, helper):
 
     title.append("\n")
     if game.activated_help:
-        title.append(" Aides activées\n", style="#47e83b")
-    title.append(" Pour désactiver/activer les aides, \n ajoutez 'h' à la fin de votre proposition\n\n", style="#47e83b")
+        title.append(" Helper activated \n", style="#47e83b")
+    title.append(" To disable/enable helpers, \n add 'h' at the end of your proposition\n\n", style="#47e83b")
     if game.facile:
-        title.append(" 4 pins, 6 couleurs\n", style="#fff372")
+        title.append(" 4 pins, 6 colors\n", style="#fff372")
     else:
-        title.append(" 6 pins, 10 couleurs\n", style="#fff372")
+        title.append(" 6 pins, 10 colors\n", style="#fff372")
 
-    title.append(f" Tour : {game.turn}\n", style="#fff372")
+    title.append(f" Turn : {game.turn}\n", style="#fff372")
 
     lines = [render_line(p, r) for p, r in game.history]
 
@@ -56,13 +56,13 @@ def render_game(game, helper):
     if game.activated_help and helper is not None:
         h.append(" \n")
         h.append("⚠ ", style="bold #f04343")
-        h.append("Incompatible avec la proposition : ", style="#f04343")
+        h.append("Incompatible with the proposition : ", style="#f04343")
         for c in helper:
             h.append("● ", style=COLOR_TO_RICH[c])
         h.append("\n")
 
     footer = Text()
-    footer.append("\n Entrez votre proposition", style="#4cb2ff")
+    footer.append("\n Enter your guess", style="#4cb2ff")
 
     return Group(
         title,
@@ -77,7 +77,7 @@ def render_winwin(game):
     title.append("\n\n===========", style="#4cb2ff")
     title.append(" Mastermind ", style="bold #e872ff")
     title.append("===========\n\n", style="#4cb2ff")
-    title.append(f" Bravo, tu as gagné en {game.turn} tours !", style="#fff372")
+    title.append(f" Congratulations, you won in {game.turn} turns !", style="#fff372")
 
     lines = [render_line(p, r) for p, r in game.history]
 
@@ -95,10 +95,10 @@ def render_first_menu():
     t.append("\n\n===========", style="#4cb2ff")
     t.append(" Mastermind ", style="bold #e872ff")
     t.append("===========\n\n", style="#4cb2ff")
-    t.append(f" En quelle difficulté voulez-vous jouer ?\n\n", style="#fff372")
+    t.append(f" In which difficulty do you want to play ?\n\n", style="#fff372")
     t.append(" [1] ", style = "#30f1ce")
-    t.append("facile\n", style = "#17957e")
+    t.append("easy\n", style = "#17957e")
     t.append(" [2] ", style = "#30f1ce")
-    t.append("difficile\n\n", style = "#17957e")
-    t.append(" Vous pouvez ajouter 'h' après le choix\n de la difficulté pour activer les aides.\n", style="#fff372")
+    t.append("hard\n\n", style = "#17957e")
+    t.append(" You can add 'h' after choosing difficulty to enable helpers.\n", style="#fff372")
     return t
